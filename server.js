@@ -22,6 +22,17 @@ app.use((req, res, next) => {
 // 3. Routes
 app.use("/api", apiRoutes);
 
+// Root Route Greeting
+app.get("/", (req, res) => {
+  const serverPort = process.env.PORT || 5000;
+  res.status(200).json({
+    success: true,
+    message: "TechCorp LMS API Server is running successfully!",
+    healthcheck: `http://localhost:${serverPort}/api/health`,
+    environment: process.env.NODE_ENV || "development"
+  });
+});
+
 // Base Status Route
 app.get("/api/health", (req, res) => {
   res.status(200).json({
